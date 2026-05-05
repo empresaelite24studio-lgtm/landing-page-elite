@@ -208,40 +208,9 @@ document.addEventListener('DOMContentLoaded', () => {
         delay: 0.8
     });
 
-    // 🎥 7. VSL VIDEO LOGIC (Sincronizado)
-    const vslContainer = document.getElementById('vsl-video-container');
-    const vslVideo = document.getElementById('vsl-video');
+    // 🎥 7. VSL VIDEO LOGIC
+    // Removed local video logic as we are now using a Vimeo embed.
 
-    if (vslContainer && vslVideo) {
-        // Toggle play/pause on container click (only if clicking the video surface)
-        vslContainer.addEventListener('click', (e) => {
-            // If controls are visible, the browser might handle the click. 
-            // But we want a reliable toggle on the video area.
-            if (e.target === vslVideo || e.target.closest('.play-trigger-fluid')) {
-                if (vslVideo.paused) {
-                    vslVideo.play();
-                } else {
-                    vslVideo.pause();
-                }
-            }
-        });
-
-        // Sync UI with video state
-        vslVideo.addEventListener('play', () => {
-            vslContainer.classList.add('is-playing');
-            vslVideo.setAttribute('controls', 'true');
-        });
-
-        vslVideo.addEventListener('pause', () => {
-            vslContainer.classList.remove('is-playing');
-        });
-
-        vslVideo.addEventListener('ended', () => {
-            vslContainer.classList.remove('is-playing');
-            vslVideo.removeAttribute('controls');
-            vslVideo.load(); // Reset to show poster/first frame
-        });
-    }
 });
 
 
